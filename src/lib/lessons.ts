@@ -1,38 +1,32 @@
 export type Word = { arabic: string; latin: string; meaning: string; emoji: string; sentence: string };
 export type Lesson = { id: string; title: string; arabicTitle: string; emoji: string; color: string; description: string; words: Word[] };
+const w = (arabic:string, latin:string, meaning:string, emoji:string, sentence:string):Word=>({arabic,latin,meaning,emoji,sentence});
 export const lessons: Lesson[] = [
- { id:"fruits", title:"Buah-buahan", arabicTitle:"الْفَوَاكِهُ", emoji:"🍎", color:"peach", description:"Kenali buah-buahan yang lezat!", words:[
-  {arabic:"تُفَّاحَةٌ",latin:"Tuffāḥatun",meaning:"Apel",emoji:"🍎",sentence:"هَذِهِ تُفَّاحَةٌ"},
-  {arabic:"مَوْزٌ",latin:"Mauzun",meaning:"Pisang",emoji:"🍌",sentence:"هَذَا مَوْزٌ"},
-  {arabic:"بُرْتُقَالٌ",latin:"Burtuqālun",meaning:"Jeruk",emoji:"🍊",sentence:"هَذَا بُرْتُقَالٌ"},
-  {arabic:"عِنَبٌ",latin:"‘Inabun",meaning:"Anggur",emoji:"🍇",sentence:"هَذَا عِنَبٌ"},
-  {arabic:"فَرَاوِلَةٌ",latin:"Farāwilatun",meaning:"Stroberi",emoji:"🍓",sentence:"هَذِهِ فَرَاوِلَةٌ"}
- ]},
- { id:"animals", title:"Hewan", arabicTitle:"الْحَيَوَانَاتُ", emoji:"🐯", color:"mint", description:"Ayo berteman dengan hewan!", words:[
-  {arabic:"قِطَّةٌ",latin:"Qiṭṭatun",meaning:"Kucing",emoji:"🐱",sentence:"هَذِهِ قِطَّةٌ"},
-  {arabic:"كَلْبٌ",latin:"Kalbun",meaning:"Anjing",emoji:"🐶",sentence:"هَذَا كَلْبٌ"},
-  {arabic:"أَسَدٌ",latin:"Asadun",meaning:"Singa",emoji:"🦁",sentence:"هَذَا أَسَدٌ"},
-  {arabic:"فِيلٌ",latin:"Fīlun",meaning:"Gajah",emoji:"🐘",sentence:"هَذَا فِيلٌ"},
-  {arabic:"طَائِرٌ",latin:"Ṭā’irun",meaning:"Burung",emoji:"🐦",sentence:"هَذَا طَائِرٌ"}
- ]},
- { id:"school", title:"Benda di Sekolah", arabicTitle:"أَشْيَاءُ الْمَدْرَسَةِ", emoji:"🎒", color:"blue", description:"Temukan benda di dalam kelas!", words:[
-  {arabic:"كِتَابٌ",latin:"Kitābun",meaning:"Buku",emoji:"📘",sentence:"هَذَا كِتَابٌ"},
-  {arabic:"قَلَمٌ",latin:"Qalamun",meaning:"Pulpen",emoji:"🖊️",sentence:"هَذَا قَلَمٌ"},
-  {arabic:"مِمْحَاةٌ",latin:"Mimḥātun",meaning:"Penghapus",emoji:"🧽",sentence:"هَذِهِ مِمْحَاةٌ"},
-  {arabic:"حَقِيبَةٌ",latin:"Ḥaqībatun",meaning:"Tas",emoji:"🎒",sentence:"هَذِهِ حَقِيبَةٌ"},
-  {arabic:"مِسْطَرَةٌ",latin:"Misṭaratun",meaning:"Penggaris",emoji:"📏",sentence:"هَذِهِ مِسْطَرَةٌ"}
- ]},
- { id:"colors", title:"Warna", arabicTitle:"الْأَلْوَانُ", emoji:"🌈", color:"lilac", description:"Dunia penuh warna!", words:[
-  {arabic:"أَحْمَرُ",latin:"Aḥmaru",meaning:"Merah",emoji:"🟥",sentence:"اللَّوْنُ أَحْمَرُ"},
-  {arabic:"أَزْرَقُ",latin:"Azraqu",meaning:"Biru",emoji:"🟦",sentence:"اللَّوْنُ أَزْرَقُ"},
-  {arabic:"أَصْفَرُ",latin:"Aṣfaru",meaning:"Kuning",emoji:"🟨",sentence:"اللَّوْنُ أَصْفَرُ"},
-  {arabic:"أَخْضَرُ",latin:"Akhdaru",meaning:"Hijau",emoji:"🟩",sentence:"اللَّوْنُ أَخْضَرُ"}
- ]}
+{ id:"school", title:"Peralatan Sekolah", arabicTitle:"أَدَوَاتُ الْمَدْرَسَةِ", emoji:"🎒", color:"blue", description:"Kenali benda-benda yang menemanimu belajar!", words:[
+ w("كِتَابٌ","Kitābun","Buku","📘","هَذَا كِتَابٌ"),w("دَفْتَرٌ","Daftarun","Buku tulis","📓","هَذَا دَفْتَرٌ"),w("قَلَمٌ","Qalamun","Pulpen","🖊️","هَذَا قَلَمٌ"),w("قَلَمُ رَصَاصٍ","Qalamu raṣāṣin","Pensil","✏️","هَذَا قَلَمُ رَصَاصٍ"),w("مِمْحَاةٌ","Mimḥātun","Penghapus","🧽","هَذِهِ مِمْحَاةٌ"),w("مِسْطَرَةٌ","Misṭaratun","Penggaris","📏","هَذِهِ مِسْطَرَةٌ"),w("حَقِيبَةٌ","Ḥaqībatun","Tas","🎒","هَذِهِ حَقِيبَةٌ"),w("مِبْرَاةٌ","Mibrātun","Rautan","🗜️","هَذِهِ مِبْرَاةٌ"),w("مِقَصٌّ","Miqaṣṣun","Gunting","✂️","هَذَا مِقَصٌّ"),w("غِرَاءٌ","Ghirā’un","Lem","🧴","هَذَا غِرَاءٌ"),w("مَكْتَبٌ","Maktabun","Meja","🪑","هَذَا مَكْتَبٌ"),w("كُرْسِيٌّ","Kursiyyun","Kursi","🪑","هَذَا كُرْسِيٌّ"),w("سَبُّورَةٌ","Sabbūratun","Papan tulis","🟩","هَذِهِ سَبُّورَةٌ"),w("طَبَاشِيرُ","Ṭabāshīru","Kapur tulis","🖍️","هَذَا طَبَاشِيرُ"),w("مِقْلَمَةٌ","Miqlamatun","Tempat pensil","🖊️","هَذِهِ مِقْلَمَةٌ")
+]},
+{ id:"fruits", title:"Buah-buahan", arabicTitle:"الْفَوَاكِهُ", emoji:"🍎", color:"peach", description:"Ayo kenali buah yang enak dan menyehatkan!", words:[
+ w("تُفَّاحَةٌ","Tuffāḥatun","Apel","🍎","هَذِهِ تُفَّاحَةٌ"),w("مَوْزٌ","Mauzun","Pisang","🍌","هَذَا مَوْزٌ"),w("بُرْتُقَالٌ","Burtuqālun","Jeruk","🍊","هَذَا بُرْتُقَالٌ"),w("عِنَبٌ","‘Inabun","Anggur","🍇","هَذَا عِنَبٌ"),w("فَرَاوِلَةٌ","Farāwilatun","Stroberi","🍓","هَذِهِ فَرَاوِلَةٌ"),w("مَانْجَا","Mānjā","Mangga","🥭","هَذِهِ مَانْجَا"),w("بَطِّيخٌ","Baṭṭīkhun","Semangka","🍉","هَذَا بَطِّيخٌ"),w("أَنَانَاسٌ","Anānāsun","Nanas","🍍","هَذَا أَنَانَاسٌ"),w("كَرَزٌ","Karazun","Ceri","🍒","هَذَا كَرَزٌ"),w("لَيْمُونٌ","Laimūnun","Lemon","🍋","هَذَا لَيْمُونٌ"),w("كُمَّثْرَى","Kummathrā","Pir","🍐","هَذِهِ كُمَّثْرَى"),w("خَوْخٌ","Khawkhun","Persik","🍑","هَذَا خَوْخٌ"),w("جَوَّافَةٌ","Jawwāfatun","Jambu biji","🍈","هَذِهِ جَوَّافَةٌ"),w("بَابَايَا","Bābāyā","Pepaya","🍈","هَذِهِ بَابَايَا"),w("جَوْزُ الْهِنْدِ","Jauzul-hindi","Kelapa","🥥","هَذَا جَوْزُ الْهِنْدِ")
+]},
+{ id:"animals", title:"Hewan", arabicTitle:"الْحَيَوَانَاتُ", emoji:"🐯", color:"mint", description:"Bertemu dengan hewan-hewan yang lucu!", words:[
+ w("قِطَّةٌ","Qiṭṭatun","Kucing","🐱","هَذِهِ قِطَّةٌ"),w("كَلْبٌ","Kalbun","Anjing","🐶","هَذَا كَلْبٌ"),w("أَسَدٌ","Asadun","Singa","🦁","هَذَا أَسَدٌ"),w("فِيلٌ","Fīlun","Gajah","🐘","هَذَا فِيلٌ"),w("طَائِرٌ","Ṭā’irun","Burung","🐦","هَذَا طَائِرٌ"),w("أَرْنَبٌ","Arnabun","Kelinci","🐰","هَذَا أَرْنَبٌ"),w("حِصَانٌ","Ḥiṣānun","Kuda","🐴","هَذَا حِصَانٌ"),w("بَقَرَةٌ","Baqaratun","Sapi","🐮","هَذِهِ بَقَرَةٌ"),w("مَاعِزٌ","Mā‘izun","Kambing","🐐","هَذَا مَاعِزٌ"),w("خَرُوفٌ","Kharūfun","Domba","🐑","هَذَا خَرُوفٌ"),w("دَجَاجَةٌ","Dajājatun","Ayam betina","🐔","هَذِهِ دَجَاجَةٌ"),w("بَطَّةٌ","Baṭṭatun","Bebek","🦆","هَذِهِ بَطَّةٌ"),w("سَمَكَةٌ","Samakatun","Ikan","🐟","هَذِهِ سَمَكَةٌ"),w("قِرْدٌ","Qirdun","Monyet","🐒","هَذَا قِرْدٌ"),w("زَرَافَةٌ","Zarāfatun","Jerapah","🦒","هَذِهِ زَرَافَةٌ")
+]},
+{ id:"colors", title:"Warna", arabicTitle:"الْأَلْوَانُ", emoji:"🌈", color:"lilac", description:"Belajar menyebutkan warna di sekitarmu!", words:[
+ w("أَحْمَرُ","Aḥmaru","Merah","🟥","اللَّوْنُ أَحْمَرُ"),w("أَزْرَقُ","Azraqu","Biru","🟦","اللَّوْنُ أَزْرَقُ"),w("أَصْفَرُ","Aṣfaru","Kuning","🟨","اللَّوْنُ أَصْفَرُ"),w("أَخْضَرُ","Akhdaru","Hijau","🟩","اللَّوْنُ أَخْضَرُ"),w("أَبْيَضُ","Abyaḍu","Putih","⬜","اللَّوْنُ أَبْيَضُ"),w("أَسْوَدُ","Aswadu","Hitam","⬛","اللَّوْنُ أَسْوَدُ"),w("وَرْدِيٌّ","Wardiyyun","Merah muda","🩷","اللَّوْنُ وَرْدِيٌّ"),w("بَنَفْسَجِيٌّ","Banafsajiyyun","Ungu","🟪","اللَّوْنُ بَنَفْسَجِيٌّ"),w("بُرْتُقَالِيٌّ","Burtuqāliyyun","Jingga","🟠","اللَّوْنُ بُرْتُقَالِيٌّ"),w("بُنِّيٌّ","Bunniyyun","Cokelat","🟤","اللَّوْنُ بُنِّيٌّ"),w("رَمَادِيٌّ","Ramādiyyun","Abu-abu","🩶","اللَّوْنُ رَمَادِيٌّ"),w("ذَهَبِيٌّ","Dhahabiyyun","Emas","🌟","اللَّوْنُ ذَهَبِيٌّ"),w("فِضِّيٌّ","Fiḍḍiyyun","Perak","✨","اللَّوْنُ فِضِّيٌّ"),w("فَاتِحٌ","Fātiḥun","Terang / muda","🌤️","هَذَا لَوْنٌ فَاتِحٌ"),w("دَاكِنٌ","Dākinun","Gelap / tua","🌙","هَذَا لَوْنٌ دَاكِنٌ")
+]},
+{ id:"body", title:"Anggota Tubuh", arabicTitle:"أَعْضَاءُ الْجِسْمِ", emoji:"🧍", color:"pink", description:"Kenali bagian tubuh dari kepala sampai kaki!", words:[
+ w("رَأْسٌ","Ra’sun","Kepala","🙂","هَذَا رَأْسٌ"),w("شَعْرٌ","Sha‘run","Rambut","💇","هَذَا شَعْرٌ"),w("وَجْهٌ","Wajhun","Wajah","😊","هَذَا وَجْهٌ"),w("عَيْنٌ","‘Ainun","Mata","👁️","هَذِهِ عَيْنٌ"),w("أُذُنٌ","Udhunun","Telinga","👂","هَذِهِ أُذُنٌ"),w("أَنْفٌ","Anfun","Hidung","👃","هَذَا أَنْفٌ"),w("فَمٌ","Famun","Mulut","👄","هَذَا فَمٌ"),w("أَسْنَانٌ","Asnānun","Gigi","🦷","هَذِهِ أَسْنَانٌ"),w("لِسَانٌ","Lisānun","Lidah","👅","هَذَا لِسَانٌ"),w("رَقَبَةٌ","Raqabatun","Leher","🧣","هَذِهِ رَقَبَةٌ"),w("كَتِفٌ","Katifun","Bahu","💪","هَذَا كَتِفٌ"),w("يَدٌ","Yadun","Tangan","✋","هَذِهِ يَدٌ"),w("إِصْبَعٌ","Iṣba‘un","Jari","☝️","هَذَا إِصْبَعٌ"),w("بَطْنٌ","Baṭnun","Perut","🤰","هَذَا بَطْنٌ"),w("ظَهْرٌ","Ẓahrun","Punggung","🧍","هَذَا ظَهْرٌ"),w("رِجْلٌ","Rijlun","Kaki","🦵","هَذِهِ رِجْلٌ"),w("قَدَمٌ","Qadamun","Telapak kaki","🦶","هَذَا قَدَمٌ"),w("رُكْبَةٌ","Rukbatun","Lutut","🦵","هَذِهِ رُكْبَةٌ"),w("قَلْبٌ","Qalbun","Jantung","❤️","هَذَا قَلْبٌ"),w("صَدْرٌ","Ṣadrun","Dada","🫁","هَذَا صَدْرٌ")
+]}
 ];
 export const quiz = [
- {q:"Apa bahasa Arab dari apel?", options:["مَوْزٌ","تُفَّاحَةٌ","عِنَبٌ"], answer:"تُفَّاحَةٌ", emoji:"🍎"},
- {q:"Apa arti dari كِتَابٌ?", options:["Pulpen","Buku","Tas"], answer:"Buku", emoji:"📘"},
- {q:"Manakah bahasa Arab dari kucing?", options:["قِطَّةٌ","أَسَدٌ","فِيلٌ"], answer:"قِطَّةٌ", emoji:"🐱"},
- {q:"أَزْرَقُ artinya ...", options:["Merah","Kuning","Biru"], answer:"Biru", emoji:"🖍️"},
- {q:"Apa bahasa Arab dari gajah?", options:["طَائِرٌ","فِيلٌ","كَلْبٌ"], answer:"فِيلٌ", emoji:"🐘"}
+{q:"Apa bahasa Arab dari apel?",options:["مَوْزٌ","تُفَّاحَةٌ","عِنَبٌ"],answer:"تُفَّاحَةٌ",emoji:"🍎"},
+{q:"Apa arti dari مِمْحَاةٌ?",options:["Penghapus","Buku","Tas"],answer:"Penghapus",emoji:"🧽"},
+{q:"Manakah bahasa Arab dari kucing?",options:["قِطَّةٌ","أَسَدٌ","فِيلٌ"],answer:"قِطَّةٌ",emoji:"🐱"},
+{q:"أَزْرَقُ artinya ...",options:["Merah","Kuning","Biru"],answer:"Biru",emoji:"🖍️"},
+{q:"Apa bahasa Arab dari mata?",options:["أَنْفٌ","عَيْنٌ","فَمٌ"],answer:"عَيْنٌ",emoji:"👁️"},
+{q:"Apa arti dari حَقِيبَةٌ?",options:["Kursi","Tas","Meja"],answer:"Tas",emoji:"🎒"},
+{q:"Bahasa Arab dari semangka adalah ...",options:["بَطِّيخٌ","مَوْزٌ","خَوْخٌ"],answer:"بَطِّيخٌ",emoji:"🍉"},
+{q:"Apa bahasa Arab dari gajah?",options:["قِرْدٌ","فِيلٌ","حِصَانٌ"],answer:"فِيلٌ",emoji:"🐘"},
+{q:"رَأْسٌ artinya ...",options:["Kepala","Tangan","Kaki"],answer:"Kepala",emoji:"🙂"},
+{q:"Apa bahasa Arab dari hijau?",options:["أَسْوَدُ","أَخْضَرُ","أَبْيَضُ"],answer:"أَخْضَرُ",emoji:"🟩"}
 ];
