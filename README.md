@@ -1,47 +1,37 @@
-# Aalam Arabi — Fullstack Starter
+# Alami Al-Arabi v2.0 🌟
 
-Website belajar Bahasa Arab untuk anak kelas 3 SD. Dibuat dengan Next.js App Router, TypeScript, Tailwind CSS, dan Supabase (opsional).
+Website pembelajaran Bahasa Arab interaktif per bab (Next.js 15, TypeScript, Tailwind CSS, dan Supabase).
 
-## Fitur versi awal
-- Dashboard petualangan dan peta tema.
-- Materi mufradat bergambar dengan harakat, transliterasi, arti, contoh kalimat.
-- Pelafalan melalui Web Speech API browser.
-- Mini-game kartu kosakata.
-- Kuis interaktif dengan umpan balik dan bintang.
-- Progres lokal otomatis; API backend `/api/progress`.
-- Integrasi Supabase untuk penyimpanan progres ketika konfigurasi tersedia.
+## Fitur Lengkap
+- **50 Kosakata Berharakat Per Bab**: Bab 1 Sekolah, Bab 2 Hewan, Bab 3 Buah & Makanan, Bab 4 Keluarga, Bab 5 Angka 1–10 (masing-masing 10 kata + contoh kalimat + percakapan singkat + tombol pelafalan audio & tanda hafal).
+- **4 Mode Permainan Edukatif**: Tebak Gambar, Cocok Kartu (Memory), Tebak Suara, dan Susun Huruf Hijaiyah (bisa dipilih per bab).
+- **Evaluasi Per Bab**: Latihan evaluasi khusus tiap bab + Ujian Gabungan semua bab dengan pembahasan & skor otomatis.
+- **Dashboard Siswa & Dashboard Guru**: Raport nilai per bab untuk siswa serta rekap nilai kelas & unduh laporan CSV untuk guru.
 
-## Menjalankan secara lokal
-1. Install Node.js 20 atau lebih baru.
-2. Ekstrak folder project.
-3. Jalankan:
+## Panduan Upload ke GitHub & Deploy ke Vercel
+
+### 1. Siapkan Database Supabase (Opsional untuk Login Multi-User)
+1. Buka project Anda di [Supabase](https://supabase.com).
+2. Masuk ke **SQL Editor**, salin seluruh isi file `supabase/schema.sql`, lalu klik **Run**.
+3. Masuk ke **Authentication → URL Configuration** dan pastikan Site URL / Redirect URL sudah mencantumkan `https://alammmarabb.vercel.app`.
+
+### 2. Upload Kode ke GitHub
+1. Ekstrak file ZIP ini sehingga muncul folder `alami-al-arabi`.
+2. Buka terminal/CMD di dalam folder `alami-al-arabi` tersebut, lalu jalankan:
    ```bash
-   npm install
-   npm run dev
+   git init
+   git add .
+   git commit -m "Update Alami Al-Arabi v2: kosakata per bab, 4 game, evaluasi, dashboard guru & siswa"
+   git branch -M main
+   git remote add origin https://github.com/USERNAME/NAMA-REPO.git
+   git push -u origin main --force
    ```
-4. Buka http://localhost:3000
+   *(Atau bisa langsung drag-and-drop seluruh isi folder `alami-al-arabi` melalui fitur **Add file → Upload files** di repository GitHub Anda).*
 
-Tanpa Supabase, website tetap berjalan dalam mode demo dan menyimpan progres di browser.
-
-## Mengaktifkan Supabase
-1. Buat project di https://supabase.com.
-2. Salin `.env.example` menjadi `.env.local`.
-3. Isi `NEXT_PUBLIC_SUPABASE_URL` dan `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
-4. Jalankan isi `supabase/schema.sql` di Supabase SQL Editor.
-
-Catatan: integrasi database pada starter ini merupakan fondasi backend. Untuk penyimpanan per siswa, autentikasi Supabase harus diaktifkan dan `student_id` harus berasal dari sesi pengguna yang terautentikasi. Jangan menerima `student_id` bebas dari input publik. RLS di schema membatasi akses berdasarkan `auth.uid()`.
-
-## Deploy ke Vercel
-1. Push seluruh isi folder ini ke repository GitHub.
-2. Import repository di Vercel.
-3. Framework akan terdeteksi sebagai Next.js.
-4. Tambahkan environment variables Supabase di Project Settings > Environment Variables (jika memakai Supabase).
-5. Deploy.
-
-## Pengembangan berikutnya
-- Autentikasi siswa/guru dan profil avatar.
-- Dashboard guru untuk mengelola materi dan melihat progres kelas.
-- Game drag-and-drop susun huruf dan kalimat.
-- Audio rekaman penutur asli untuk pelafalan yang lebih konsisten.
-- Tambahkan kategori keluarga, anggota tubuh, profesi, dan aktivitas sehari-hari.
-- Pengujian aksesibilitas dan uji coba dengan guru/anak sebelum digunakan di kelas.
+### 3. Deploy di Vercel (`alammmarabb.vercel.app`)
+1. Buka dashboard [Vercel](https://vercel.com) dan pilih project `alammmarabb` (atau **Add New → Project** jika membuat baru).
+2. Pastikan **Framework Preset** terpilih **Next.js** dan **Root Directory** mengarah ke folder yang berisi `package.json`.
+3. Di menu **Settings → Environment Variables**, pastikan kedua variabel berikut terisi:
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+4. Vercel akan otomatis melakukan *build* dan *deploy* setiap kali Anda *push* ke GitHub.

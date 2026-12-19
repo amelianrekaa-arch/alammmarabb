@@ -1,46 +1,116 @@
- "use client";
-import { useEffect, useState } from "react";
-import { BookOpen, Gamepad2, Trophy, Star, Volume2, Sparkles, House, Menu, CheckCircle2, ArrowRight, Heart, Map, Compass, Flame, Gift, Lock, ChevronRight, Crown } from "lucide-react";
-import { lessons, quiz } from "@/lib/lessons";
-type Progress={stars:number;completed:string[]};
-const nav=[["home","Beranda",House],["learn","Belajar",BookOpen],["games","Permainan",Gamepad2],["quiz","Tantangan",Trophy]] as const;
-export default function Home(){
- const [tab,setTab]=useState("home"),[active,setActive]=useState(lessons[0].id),[index,setIndex]=useState(0);
- const [progress,setProgress]=useState<Progress>({stars:0,completed:[]}),[choice,setChoice]=useState(""),[feedback,setFeedback]=useState(""),[qIndex,setQIndex]=useState(0),[menu,setMenu]=useState(false);
- useEffect(()=>{try{const v=localStorage.getItem("aalam-progress");if(v)setProgress(JSON.parse(v))}catch{}},[]);
- useEffect(()=>{localStorage.setItem("aalam-progress",JSON.stringify(progress));fetch("/api/progress",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({stars:progress.stars,completed:progress.completed})}).catch(()=>{})},[progress]);
- const lesson=lessons.find(x=>x.id===active)!; const word=lesson.words[index]; const current=quiz[qIndex];
- const speak=(text:string)=>{if(typeof window!=="undefined"&&"speechSynthesis"in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="ar-SA";u.rate=.75;speechSynthesis.speak(u)}};
- const finishLesson=()=>{if(!progress.completed.includes(active))setProgress(p=>({...p,stars:p.stars+10,completed:[...p.completed,active]}));setTab("home")};
- const answer=()=>{if(!choice)return;const correct=choice===current.answer;setFeedback(correct?"YEAAY! Kamu hebat! +5 bintang ⭐":"Ups, belum tepat. Coba sekali lagi, ya!");if(correct){setProgress(p=>({...p,stars:p.stars+5}));setTimeout(()=>{setChoice("");setFeedback("");setQIndex(i=>(i+1)%quiz.length)},1100)}};
- const progressPct=Math.round(progress.completed.length/lessons.length*100);
- return <main className="min-h-screen pb-16">
-  <header className="topbar"><div className="shell flex items-center justify-between py-3">
-   <button onClick={()=>setTab("home")} className="brand"><span className="brand-mark">ع</span><span><b>Aalam Arabi</b><small>Petualangan Bahasa Arab</small></span></button>
-   <nav className="desktop-nav">{nav.map(([id,label,Icon])=><button key={id} onClick={()=>setTab(id)} className={tab===id?"active":""}><Icon size={17}/>{label}</button>)}</nav>
-   <div className="top-actions"><span className="star-pill"><Star size={15} fill="currentColor"/>{progress.stars} <span className="hide-mobile">Bintang</span></span><button className="mobile-menu" onClick={()=>setMenu(!menu)}><Menu/></button></div>
-  </div>{menu&&<div className="mobile-nav">{nav.map(([id,label,Icon])=><button key={id} onClick={()=>{setTab(id);setMenu(false)}}><Icon size={17}/>{label}</button>)}</div>}</header>
-  <div className="shell">
-   {tab==="home"&&<>
-    <section className="hero">
-      <div className="hero-copy"><span className="eyebrow"><Sparkles size={14}/> TEMPAT BELAJAR PALING SERU!</span>
-       <h1>Hai, Petualang!<br/>Siap menjelajah<br/><em>dunia Arab?</em></h1>
-       <p>Belajar kosakata Bahasa Arab jadi petualangan yang penuh warna. Ayo kumpulkan bintang dan buka dunia baru!</p>
-       <button className="cta" onClick={()=>setTab("learn")}>Mulai petualangan <ArrowRight size={18}/></button>
-       <div className="hero-proof"><span>🌟 Belajar sambil bermain</span><span>🎧 Dengar & tirukan</span></div>
-      </div>
-      <div className="hero-art" aria-label="Ilustrasi petualangan"><div className="sun"></div><div className="cloud cloud-a"></div><div className="cloud cloud-b"></div><div className="rainbow">🌈</div><div className="island"><div className="palm">🌴</div><div className="castle">🏰</div><div className="mascot">🐻</div><div className="book-float">📚</div><div className="star-float">⭐</div></div><div className="hero-sticker">يَلَّا نَتَعَلَّمُ!<small>Yuk belajar!</small></div></div>
-    </section>
-    <section className="welcome-row"><div><span className="section-kicker">PETUALANGANMU</span><h2>Terus melangkah, ya!</h2></div><div className="level-chip"><Crown size={17}/> Penjelajah Level {Math.floor(progress.stars/30)+1}</div></section>
-    <section className="stats-grid"><div className="stat-card stat-yellow"><span className="stat-icon">⭐</span><div><b>{progress.stars}</b><small>Bintang terkumpul</small></div><Sparkles className="stat-deco"/></div><div className="stat-card stat-mint"><span className="stat-icon">🗺️</span><div><b>{progress.completed.length}/{lessons.length}</b><small>Dunia dijelajahi</small></div><Compass className="stat-deco"/></div><div className="stat-card stat-pink"><span className="stat-icon">🔥</span><div><b>{progressPct}%</b><small>Perjalanan selesai</small></div><Flame className="stat-deco"/></div></section>
-    <section className="map-heading"><div><span className="section-kicker">PETA PETUALANGAN</span><h2>Pilih dunia yang ingin kamu jelajahi!</h2><p>Setiap dunia punya kata-kata dan kejutan baru.</p></div><span className="map-badge"><Map size={16}/> 5 Dunia seru</span></section>
-    <section className="world-grid">{lessons.map((l,i)=><button key={l.id} onClick={()=>{setActive(l.id);setIndex(0);setTab("learn")}} className={`world-card world-${l.color}`}><div className="world-top"><span className="world-number">0{i+1}</span>{progress.completed.includes(l.id)?<span className="done"><CheckCircle2 size={14}/> Selesai</span>:<span className="world-open">JELAJAHI <ArrowRight size={13}/></span>}</div><div className="world-emoji">{l.emoji}</div><h3>{l.title}</h3><div className="arabic world-arabic">{l.arabicTitle}</div><p>{l.description}</p><div className="world-bottom"><span>{l.words.length} kosakata</span><span className="world-arrow"><ArrowRight size={18}/></span></div></button>)}</section>
-    <section className="mission-card"><div className="mission-icon">🎁</div><div><span className="section-kicker">MISI HARI INI</span><h3>Selesaikan satu dunia dan dapatkan hadiah!</h3><p>Setiap pelajaran yang selesai memberimu 10 bintang.</p></div><button onClick={()=>setTab("quiz")}>Ambil tantangan <ChevronRight size={17}/></button></section>
-   </>}
-   {tab==="learn"&&<><button className="back-link" onClick={()=>setTab("home")}>← Kembali ke peta petualangan</button><div className="lesson-shell"><div className="lesson-heading"><div><span className="section-kicker">DUNIA BELAJAR</span><h1>{lesson.emoji} {lesson.title}</h1><div className="arabic">{lesson.arabicTitle}</div></div><span className="lesson-count">Kartu {index+1} dari {lesson.words.length}</span></div><div className="lesson-progress"><span style={{width:`${(index+1)/lesson.words.length*100}%`}}/></div><div className="flashcard"><div className="flashcard-spark">✦</div><div className="flash-emoji">{word.emoji}</div><div className="arabic flash-arabic">{word.arabic}</div><h2>{word.latin}</h2><p>Artinya: <b>{word.meaning}</b></p><button className="listen-btn" onClick={()=>speak(word.arabic)}><Volume2 size={17}/> Dengarkan suara</button><div className="example-box"><small>CONTOH KALIMAT</small><div className="arabic">{word.sentence}</div><button onClick={()=>speak(word.sentence)}>🔊 Dengarkan kalimat</button></div></div><div className="lesson-controls"><button className="secondary-btn" disabled={index===0} onClick={()=>setIndex(i=>i-1)}>Sebelumnya</button>{index<lesson.words.length-1?<button className="cta" onClick={()=>setIndex(i=>i+1)}>Berikutnya <ArrowRight size={17}/></button>:<button className="cta" onClick={finishLesson}>Selesaikan dunia <CheckCircle2 size={17}/></button>}</div></div></>}
-   {tab==="games"&&<div className="activity-shell"><span className="section-kicker">ARENA BERMAIN</span><h1>Waktunya bermain! 🧩</h1><p className="activity-intro">Sentuh kartu untuk mendengarkan kata dalam Bahasa Arab. Yuk, hafalkan sambil bermain!</p><div className="game-grid">{lessons.flatMap(l=>l.words).map(w=><button onClick={()=>speak(w.arabic)} key={w.arabic} className="game-word"><span>{w.emoji}</span><b className="arabic">{w.arabic}</b><small>{w.meaning}</small><Volume2 size={17}/></button>)}</div></div>}
-   {tab==="quiz"&&<div className="quiz-shell"><div className="quiz-top"><span className="section-kicker">MISI TANTANGAN</span><span className="star-pill"><Star size={15} fill="currentColor"/>{progress.stars}</span></div><h1>Uji keberanianmu! 🏆</h1><p className="activity-intro">Jawab pertanyaan dan kumpulkan bintang tambahan.</p><div className="quiz-progress"><span style={{width:`${(qIndex+1)/quiz.length*100}%`}}/></div><div className="question-card"><div className="question-emoji">{current.emoji}</div><h2>{current.q}</h2></div><div className="answer-grid">{current.options.map(o=><button key={o} onClick={()=>{setChoice(o);setFeedback("")}} className={`answer ${choice===o?"selected":""}`}><span className={/[ء-ي]/.test(o)?"arabic":""}>{o}</span><span>{choice===o?"●":"○"}</span></button>)}</div><button className="cta quiz-submit" onClick={answer}>Periksa jawaban <ArrowRight size={17}/></button>{feedback&&<div className={`feedback ${feedback.startsWith("YEAAY")?"good":"try"}`}>{feedback}</div>}</div>}
-   <footer className="footer"><span className="footer-mark">ع</span><div><b>Aalam Arabi</b><small>Belajar sedikit demi sedikit, jadi pintar setiap hari.</small></div><span className="footer-heart">Dibuat dengan 💗</span></footer>
-  </div>
- </main>
+import Link from "next/link";
+import { lessons } from "@/lib/data";
+import { LessonCard } from "@/components/lesson-card";
+
+export default function Home() {
+  const totalWords = lessons.reduce((acc, l) => acc + l.words.length, 0);
+
+  return (
+    <div className="space-y-10">
+      <section className="relative overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-[#ffe5a8] via-[#ffedc8] to-[#d7efff] p-7 md:p-12">
+        <div className="relative z-10 max-w-2xl">
+          <span className="inline-flex rounded-full bg-white/85 px-4 py-2 text-sm font-bold text-orange-700">
+            ✨ Belajar Bahasa Arab Interaktif Per Bab
+          </span>
+          <h1 className="mt-5 text-4xl font-extrabold leading-tight md:text-6xl">
+            Halo, Petualang Cilik!{" "}
+            <span className="block text-orange-600">Siap belajar Bahasa Arab?</span>
+          </h1>
+          <p className="mt-4 max-w-xl text-lg text-slate-600">
+            Pelajari {totalWords} kosakata berharakat dalam 5 bab, mainkan 4 jenis permainan seru,
+            kerjakan evaluasi tiap bab, dan pantau perkembangan di Dashboard Guru & Siswa!
+          </p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <Link
+              href="/belajar"
+              className="rounded-full bg-ink px-7 py-3 font-bold text-white shadow-lg transition hover:scale-105"
+            >
+              🚀 Mulai Belajar Per Bab
+            </Link>
+            <Link
+              href="/permainan"
+              className="rounded-full bg-white px-7 py-3 font-bold text-ink shadow-sm transition hover:bg-orange-50"
+            >
+              🎮 Arena Permainan
+            </Link>
+            <Link
+              href="/dashboard"
+              className="rounded-full bg-mango px-7 py-3 font-bold text-ink shadow-sm transition hover:brightness-95"
+            >
+              📊 Dashboard Guru & Siswa
+            </Link>
+          </div>
+        </div>
+        <div className="pointer-events-none absolute -bottom-8 -right-3 text-[10rem] md:right-12 md:text-[14rem]">
+          🦊
+        </div>
+        <div className="absolute right-24 top-8 text-4xl">⭐</div>
+        <div className="absolute bottom-8 right-1/3 text-3xl">☁️</div>
+      </section>
+
+      <section className="grid grid-cols-2 gap-3 md:grid-cols-4">
+        <Stat icon="📚" label="Materi Terstruktur" value="5 Bab Lengkap" />
+        <Stat icon="🔤" label="Kosakata Berharakat" value={`${totalWords} Kosakata`} />
+        <Stat icon="🎮" label="Mini Game Seru" value="4 Mode Game" />
+        <Stat icon="📝" label="Evaluasi & Laporan" value="Per Bab + Dashboard" />
+      </section>
+
+      <section>
+        <div className="mb-5 flex items-end justify-between">
+          <div>
+            <p className="font-bold text-orange-600">PETA PETUALANGAN PER BAB</p>
+            <h2 className="text-3xl font-extrabold">Pilih Bab Belajarmu!</h2>
+          </div>
+          <Link href="/belajar" className="font-bold text-orange-600 hover:underline">
+            Lihat semua 5 bab →
+          </Link>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {lessons.slice(0, 3).map((l) => (
+            <LessonCard key={l.slug} lesson={l} />
+          ))}
+        </div>
+      </section>
+
+      <section className="grid gap-4 md:grid-cols-2">
+        <div className="rounded-[2rem] bg-mint/70 p-6 md:p-8">
+          <p className="font-bold text-emerald-800">ARENA PERMAINAN EDUKATIF</p>
+          <h2 className="mt-1 text-2xl font-extrabold">4 Game Seru Sambil Menghafal! 🎮</h2>
+          <p className="mt-2 text-slate-600">
+            Pilih permainan berdasarkan bab: Tebak Gambar, Cocokkan Kartu (Memory), Tebak Suara Audio, atau Susun Huruf Arab.
+          </p>
+          <Link
+            href="/permainan"
+            className="mt-5 inline-block rounded-full bg-ink px-6 py-3 font-bold text-white"
+          >
+            Main Sekarang →
+          </Link>
+        </div>
+
+        <div className="rounded-[2rem] bg-sky/70 p-6 md:p-8">
+          <p className="font-bold text-sky-900">DASHBOARD GURU & SISWA</p>
+          <h2 className="mt-1 text-2xl font-extrabold">Pantau Nilai Evaluasi & Hafalan 📊</h2>
+          <p className="mt-2 text-slate-600">
+            Siswa dapat melihat progres bintang per bab, sementara Guru dapat memantau rekap nilai seluruh siswa dan mengunduh laporan CSV.
+          </p>
+          <Link
+            href="/dashboard"
+            className="mt-5 inline-block rounded-full bg-ink px-6 py-3 font-bold text-white"
+          >
+            Buka Dashboard →
+          </Link>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+function Stat({ icon, label, value }: { icon: string; label: string; value: string }) {
+  return (
+    <div className="rounded-2xl bg-white p-4 shadow-sm">
+      <span className="text-2xl">{icon}</span>
+      <p className="mt-1 text-sm text-slate-500">{label}</p>
+      <b className="text-lg">{value}</b>
+    </div>
+  );
 }
