@@ -1,37 +1,71 @@
-# Alami Al-Arabi v2.0 🌟
+# Aalam Arabi v2 — Belajar Bahasa Arab untuk Anak SD
 
-Website pembelajaran Bahasa Arab interaktif per bab (Next.js 15, TypeScript, Tailwind CSS, dan Supabase).
+Next.js 15 (App Router) · TypeScript · Tailwind CSS 4 · Supabase (opsional)
 
-## Fitur Lengkap
-- **50 Kosakata Berharakat Per Bab**: Bab 1 Sekolah, Bab 2 Hewan, Bab 3 Buah & Makanan, Bab 4 Keluarga, Bab 5 Angka 1–10 (masing-masing 10 kata + contoh kalimat + percakapan singkat + tombol pelafalan audio & tanda hafal).
-- **4 Mode Permainan Edukatif**: Tebak Gambar, Cocok Kartu (Memory), Tebak Suara, dan Susun Huruf Hijaiyah (bisa dipilih per bab).
-- **Evaluasi Per Bab**: Latihan evaluasi khusus tiap bab + Ujian Gabungan semua bab dengan pembahasan & skor otomatis.
-- **Dashboard Siswa & Dashboard Guru**: Raport nilai per bab untuk siswa serta rekap nilai kelas & unduh laporan CSV untuk guru.
+## Isi aplikasi
+- **9 bab × 20 kosakata = 180 kata** (Peralatan Sekolah, Buah, Hewan, Warna, Anggota Tubuh, Keluarga, Rumah, Makanan & Minuman, Profesi). Setiap kata: harakat, transliterasi, arti, emoji, contoh kalimat Arab + terjemahan, dan audio (Web Speech API).
+- **Belajar**: kartu per bab; bab dinyatakan selesai setelah semua kartu dilihat (+10 bintang).
+- **Kosakata**: daftar lengkap per bab + pencarian (Arab/latin/arti).
+- **5 permainan**: Kartu Memori, Tebak Gambar, Dengar & Pilih, Susun Huruf, Kilat 60 Detik — bisa per bab atau semua bab.
+- **Evaluasi per bab**: 10 soal acak (Arab→arti, arti→Arab, gambar→Arab), KKM 70, review jawaban, nilai terbaik disimpan, bintang hanya diberikan untuk peningkatan nilai (+10 bonus lulus pertama). Dibuka setelah bab selesai dipelajari.
+- **Dasbor siswa (Rapor)**: level, bintang, hari beruntun, nilai per bab, lencana, kata yang perlu diulang, aktivitas terakhir, gabung kelas.
+- **Dasbor guru**: ringkasan kelas, rata-rata evaluasi per bab vs KKM, siswa "perlu perhatian", kata tersulit, tabel siswa (urut/cari), detail per siswa, ekspor CSV, kode kelas.
 
-## Panduan Upload ke GitHub & Deploy ke Vercel
+## Dua mode
+| | Mode demo (tanpa Supabase) | Mode Supabase |
+|---|---|---|
+| Data | localStorage di browser | Database Supabase |
+| Akun | Profil nama (guru memakai PIN) | Email + kata sandi |
+| Dasbor guru melihat | Siswa di perangkat yang sama | Semua siswa di kelas, dari perangkat mana pun |
+| Cocok untuk | Uji coba, 1 komputer/tablet bersama | Kelas sungguhan |
 
-### 1. Siapkan Database Supabase (Opsional untuk Login Multi-User)
-1. Buka project Anda di [Supabase](https://supabase.com).
-2. Masuk ke **SQL Editor**, salin seluruh isi file `supabase/schema.sql`, lalu klik **Run**.
-3. Masuk ke **Authentication → URL Configuration** dan pastikan Site URL / Redirect URL sudah mencantumkan `https://alammmarabb.vercel.app`.
+Tanpa variabel lingkungan Supabase, situs otomatis berjalan di mode demo. Di dasbor guru ada tombol **Muat data contoh** (12 siswa) untuk melihat tampilan. Progres dari versi lama (v1) di browser yang sama otomatis diimpor ke siswa pertama.
 
-### 2. Upload Kode ke GitHub
-1. Ekstrak file ZIP ini sehingga muncul folder `alami-al-arabi`.
-2. Buka terminal/CMD di dalam folder `alami-al-arabi` tersebut, lalu jalankan:
-   ```bash
-   git init
-   git add .
-   git commit -m "Update Alami Al-Arabi v2: kosakata per bab, 4 game, evaluasi, dashboard guru & siswa"
-   git branch -M main
-   git remote add origin https://github.com/USERNAME/NAMA-REPO.git
-   git push -u origin main --force
+## Menjalankan lokal
+```bash
+npm install
+npm run dev     # http://localhost:3000
+npm run build   # cek build produksi
+```
+Butuh Node.js 20+.
+
+## Mengaktifkan Supabase (untuk kelas sungguhan)
+1. Buat project di https://supabase.com.
+2. **SQL Editor** → tempel seluruh `supabase/schema.sql` → Run. Aman dijalankan ulang.
+3. **Ganti kode guru** (wajib, jangan pakai bawaan):
+   ```sql
+   update public.app_settings set value = 'KODE-RAHASIA-ANDA' where key = 'teacher_code';
    ```
-   *(Atau bisa langsung drag-and-drop seluruh isi folder `alami-al-arabi` melalui fitur **Add file → Upload files** di repository GitHub Anda).*
+4. **Authentication → Providers → Email**: untuk kelas anak, disarankan matikan "Confirm email" agar siswa bisa langsung masuk.
+5. **Project Settings → API**: salin *Project URL* dan *anon public key*.
+6. Lokal: salin `.env.example` → `.env.local` dan isi. Vercel: Settings → Environment Variables (nama sama) → **Redeploy**.
+7. Guru: Daftar → pilih "Aku Guru" → isi kode guru → buat kelas → bagikan **kode kelas** (6 karakter).
+8. Siswa: Daftar (boleh isi kode kelas) atau gabung lewat menu Rapor.
 
-### 3. Deploy di Vercel (`alammmarabb.vercel.app`)
-1. Buka dashboard [Vercel](https://vercel.com) dan pilih project `alammmarabb` (atau **Add New → Project** jika membuat baru).
-2. Pastikan **Framework Preset** terpilih **Next.js** dan **Root Directory** mengarah ke folder yang berisi `package.json`.
-3. Di menu **Settings → Environment Variables**, pastikan kedua variabel berikut terisi:
-   - `NEXT_PUBLIC_SUPABASE_URL`
-   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
-4. Vercel akan otomatis melakukan *build* dan *deploy* setiap kali Anda *push* ke GitHub.
+### Keamanan
+- Row Level Security aktif di semua tabel. Siswa hanya membaca/menulis datanya sendiri; guru hanya membaca siswa di kelasnya.
+- Peran tidak bisa dipilih bebas: akun guru hanya terbentuk bila kode guru benar (diperiksa di database).
+- Siswa tidak bisa mengubah peran/kelas sendiri; pindah kelas lewat fungsi `join_class`.
+- Gunakan hanya anon key di klien. Jangan pernah memasang service-role key di aplikasi.
+- Data anak: informasikan kebijakan privasi ke orang tua/sekolah dan minimalkan data (cukup nama panggilan + email orang tua/sekolah).
+
+## Deploy ke Vercel
+1. Hapus isi repo lama (terutama folder `src` & `supabase`) agar tidak bercampur, lalu unggah **seluruh isi** folder proyek ini ke root repo (pastikan `package.json`, `tsconfig.json`, `postcss.config.mjs`, `next.config.ts` ikut).
+2. Vercel otomatis mendeteksi Next.js. Tambahkan env Supabase bila memakai mode Supabase.
+3. Deploy. Jika build gagal, buka Deployments → Build Logs dan baca baris `Error`.
+
+## Struktur kode
+```
+src/lib/lessons.ts   data 9 bab × 20 kata (mudah ditambah; id kata = "<bab>-<urutan>", tambah di akhir agar data lama tetap valid)
+src/lib/quiz.ts      generator soal evaluasi/permainan
+src/lib/stats.ts     KKM, level, lencana, ringkasan, statistik kelas
+src/lib/db.ts        lapisan data: localStorage (demo) / Supabase
+src/components/      App, Auth, Home, Learn, Vocab, Games(+games/), Eval, Me (rapor), Teacher
+supabase/schema.sql  tabel, trigger, fungsi, RLS
+```
+Menambah kosakata: edit `lessons.ts` (satu baris per kata). Mengubah KKM: `KKM` di `stats.ts`.
+
+## Catatan
+- Audio memakai suara bahasa Arab bawaan perangkat; bila perangkat tidak punya, kata Arab tetap tampil. Untuk kualitas konsisten, kelak bisa diganti rekaman penutur asli.
+- Kosakata dan harakat sebaiknya ditinjau guru bahasa Arab sebelum dipakai di kelas.
+- Belum ada: editor materi untuk guru, reset kata sandi lewat UI (gunakan fitur Supabase Auth), rekaman suara.
